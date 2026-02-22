@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Infos Pays</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Recherche d'informations sur un pays</h1>
+
+        <input type="text" id="pays" placeholder="Ex : Senegal, France, Japan">
+        <button onclick="chercher()">Chercher</button>
+
+        <div id="resultat"></div>
+    </div>
+
+<script>
+function chercher() {
+    const pays = document.getElementById("pays").value;
+
+    fetch("/info", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({pays: pays})
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.error) {
+            document.getElementById("resultat").innerHTML =
+                `<p class="error">${data.error}</p>`;
+            return;
+        }
+
+        document.getElementById("resultat").innerHTML = `
+            <div class="card">
+                <p><strong>Capitale :</strong> ${data.capitale}</p>
+                <p><strong>Population :</strong> ${data.population}</p>
+                <p><strong>Monnaie :</strong> ${data.monnaie}</p>
+                <p><strong>Continent :</strong> ${data.continent}</p>
+                <p><strong>Langues :</strong> ${data.langues}</p>
+                <p><strong>Drapeau :</strong> ${data.drapeau}</p>
+                <p><strong>Fuseaux horaires :</strong> ${data.fuseaux}</p>
+            </div>
+        `;
+    })
+}
+</script>
+
+</body>
+</html>
